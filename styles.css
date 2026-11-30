@@ -1,0 +1,162 @@
+@font-face { font-family: "HK Grotesk"; src: url("assets/fonts/HKGrotesk-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "HK Grotesk"; src: url("assets/fonts/HKGrotesk-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "HK Grotesk"; src: url("assets/fonts/HKGrotesk-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #1b1638; font-family: "HK Grotesk", system-ui, sans-serif; overflow-x: hidden; }
+img { display: block; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+a:focus-visible, button:focus-visible { outline: 2px solid #d0ffff; outline-offset: 3px; }
+
+/* =========================================================
+   HERO
+   Every layer keeps its Figma coordinates. Each group gets a
+   scale (--u*) and an origin, so pieces can be recomposed per
+   breakpoint while staying pixel-true at 1440 x 1849.
+   ========================================================= */
+.hero {
+  /* desktop */
+  --hh: clamp(640px, 100vh, calc(100vw * 1849 / 1440));
+  --ub: max(calc(100vw / 1440), calc(var(--hh) / 1849));                 /* background: cover */
+  --uf: min(calc(100vw / 1440), calc(var(--hh) / 1300));                 /* logo cluster */
+  --uc: min(calc(100vw / 1440), calc((var(--hh) - 90px) / 1124));        /* characters */
+  --top: calc(100vw / 1440 * 112);                                       /* logo clearance under nav */
+  --pX: 24.4vw;                                                          /* person centre */
+  --rX: 70.4vw;                                                          /* robot centre */
+  --dateX: 2.6vw;
+
+  position: relative; z-index: 2;
+  height: var(--hh);
+  background: #221a43;
+  overflow-x: clip;
+}
+@supports (height: 100svh) { .hero { --hh: clamp(640px, 100svh, calc(100vw * 1849 / 1440)); } }
+
+.ly { position: absolute; display: block; pointer-events: none;
+  left: calc(var(--ax) + var(--ox) * var(--u));
+  top: calc(var(--ay) + var(--oy) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+}
+.ly > img { width: 100%; height: 100%; }
+
+.bg     { --u: var(--ub); --ax: calc(50% - 720 * var(--ub)); --ay: clamp(calc(var(--hh) - 1849 * var(--ub)), calc(var(--hh) * .8 - 1000 * var(--ub)), 0px);
+          --ox: 0; --oy: 0; --w: 1440; --h: 1849; }
+.logo   { --u: var(--uf); --ax: calc(50% - 720 * var(--uf)); --ay: calc(var(--top) - 129 * var(--uf)); --ox: 400; --oy: 120; --w: 640; --h: 300; }
+.apply  { --u: var(--uf); --ax: calc(50% - 720 * var(--uf)); --ay: calc(var(--top) - 129 * var(--uf)); --ox: 560; --oy: 430; --w: 320; --h: 100; }
+.date   { --u: var(--uf); --ax: calc(var(--dateX) - 37 * var(--uf)); --ay: calc(var(--top) - 129 * var(--uf)); --ox: 30; --oy: 385; --w: 90; --h: 315; }
+.person { --u: var(--uc); --ax: calc(var(--pX) - 352 * var(--uc)); --ay: calc(var(--hh) - 1650 * var(--uc)); --ox: -90; --oy: 760; --w: 770; --h: 1089; }
+.robot  { --u: var(--uc); --ax: calc(var(--rX) - 1014 * var(--uc)); --ay: calc(var(--hh) - 1650 * var(--uc)); --ox: 590; --oy: 520; --w: 850; --h: 1329; }
+
+/* fog: stretches to the full width, sits over the characters' legs and spills into About */
+.fog { position: absolute; left: 0; width: 100%; pointer-events: none;
+  top: calc(var(--hh) - 579 * var(--uc));
+  height: calc(633 * var(--uc));
+}
+
+/* Apply Now: floats, lifts on hover */
+.apply { pointer-events: auto; animation: float 3.6s cubic-bezier(.45,0,.55,1) infinite; transition: filter .3s; }
+.apply img { transition: transform .35s cubic-bezier(.16,1,.3,1); }
+.apply:hover img, .apply:focus-visible img { transform: translateY(-4%) scale(1.03); }
+.apply:hover { filter: drop-shadow(0 0 calc(18 * var(--uf)) rgba(149, 249, 235, .7)); }
+@keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 calc(-10 * var(--uf)); } }
+
+/* desktop nav = the exact SVG nav bar */
+.nav { position: absolute; top: 0; left: 0; width: 100%; aspect-ratio: 1440 / 105; z-index: 5; }
+.nav img { width: 100%; height: 100%; }
+.nav a { position: absolute; top: 28%; height: 44%; font-size: 0; color: transparent; }
+
+/* mobile nav */
+.mnav { display: none; }
+.menu { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; padding-top: 96px; gap: 38px;
+  background: rgba(50, 39, 100, .97); animation: menuIn .35s cubic-bezier(.16,1,.3,1); }
+.menu[hidden] { display: none; }
+.menu a { color: #fff; text-decoration: none; font-size: 24px; font-weight: 400; }
+.menu__close { position: absolute; left: 22px; top: 22px; width: 28px; height: 28px; border: 0; background: none; cursor: pointer; }
+.menu__close::before, .menu__close::after { content: ""; position: absolute; left: 6px; right: 6px; top: 13px; height: 2px; background: #fff; transform: rotate(45deg); }
+.menu__close::after { transform: rotate(-45deg); }
+@keyframes menuIn { from { opacity: 0; transform: translateY(-12px); } }
+
+/* ---------- tablet ---------- */
+@media (max-width: 1023px) {
+  .hero {
+    --hh: clamp(640px, 100vh, 1100px);
+    --uf: min(calc(100vw / 1000), calc(var(--hh) / 1300));
+    --uc: min(calc(100vw / 1200), calc((var(--hh) - 90px) / 1124));
+    --top: 84px;
+    --pX: 25vw; --rX: 72vw;
+  }
+  @supports (height: 100svh) { .hero { --hh: clamp(640px, 100svh, 1100px); } }
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 820px) {
+  .nav { display: none; }
+  .mnav { display: flex; position: absolute; z-index: 5; top: 0; left: 0; right: 0; height: 64px; align-items: center; justify-content: center; }
+  .mnav__logo img { width: 30px; height: 36px; }
+  .mnav__btn { position: absolute; right: 16px; top: 14px; width: 36px; height: 36px; padding: 10px 7px; border: 0; background: none; cursor: pointer; }
+  .mnav__btn span { display: block; height: 2px; margin-bottom: 4px; background: #fff; border-radius: 2px; }
+}
+@media (max-width: 640px) {
+  .hero {
+    --hh: clamp(600px, 100vh, 900px);
+    --uf: calc(100vw / 690);
+    --uc: calc(100vw / 1150);
+    --top: 70px;
+    --dateX: 10px;
+  }
+  @supports (height: 100svh) { .hero { --hh: clamp(600px, 100svh, 900px); } }
+  /* characters pinned to the screen edges, overlapping slightly in the middle */
+  .person { --ax: calc(-14px - 35 * var(--uc)); }
+  .robot  { --ax: calc(100vw + 14px - 1431 * var(--uc)); }
+}
+
+/* =========================================================
+   REST OF THE PAGE (scaled SVG + overlays in design units)
+   ========================================================= */
+.pg { position: relative; container-type: inline-size; --u: calc(100cqw / 1440); }
+.pg > img { width: 100%; height: auto; }
+.pg2 { margin-top: calc(-100 * 100vw / 1440);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 calc(100 * 100vw / 1440));
+          mask-image: linear-gradient(to bottom, transparent 0, #000 calc(100 * 100vw / 1440)); }
+.anchor { position: absolute; left: 0; top: calc(var(--y) * var(--u)); width: 1px; height: 1px; }
+.hit { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); font-size: 0; color: transparent; }
+
+/* FAQ: same pills as the SVG, now with dropdowns */
+.faq { position: absolute; left: 0; top: calc((5422 - 1849) * var(--u)); width: 100%; }
+.faq__col { position: absolute; left: calc(var(--x) * var(--u)); width: calc(516 * var(--u)); }
+.q { margin-top: calc(var(--gap) * var(--u));
+  background: #322764; border: calc(3 * var(--u)) solid #d0ffff; border-radius: calc(10 * var(--u));
+  box-shadow: 0 calc(4 * var(--u)) calc(20 * var(--u)) rgb(149, 249, 235);
+  transition: box-shadow .3s; }
+.q__btn { display: flex; align-items: center; justify-content: space-between; gap: calc(16 * var(--u));
+  width: 100%; height: calc(79 * var(--u)); padding: 0 calc(36 * var(--u)) 0 calc(44 * var(--u));
+  border: 0; background: none; cursor: pointer; text-align: left;
+  font: 600 calc(21 * var(--u)) / 1.2 "HK Grotesk", sans-serif; color: #d0ffff; }
+.q--2 .q__btn { height: calc(89 * var(--u)); }
+.q__btn i { flex: none; width: calc(24 * var(--u)); height: calc(15 * var(--u));
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 15'%3E%3Cpath d='M2.82 0.18L12 9.34 21.18 0.18 24 3 12 15 0 3z' fill='%23D0FFFF'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform .4s cubic-bezier(.16,1,.3,1); }
+.q.open .q__btn i { transform: rotate(180deg); }
+.q__a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.16,1,.3,1); }
+.q__a p { overflow: hidden; margin: 0; padding: 0 calc(40 * var(--u)) 0 calc(44 * var(--u));
+  font: 400 calc(18 * var(--u)) / 1.45 "HK Grotesk", sans-serif; color: #d0ffff;
+  opacity: 0; transform: translateY(calc(-6 * var(--u))); transition: opacity .3s, transform .45s cubic-bezier(.16,1,.3,1), padding .45s; }
+.q.open .q__a { grid-template-rows: 1fr; }
+.q.open .q__a p { opacity: .85; transform: none; padding-bottom: calc(24 * var(--u)); transition-delay: .06s; }
+.q.open { box-shadow: 0 calc(4 * var(--u)) calc(28 * var(--u)) rgb(149, 249, 235); }
+
+/* Made with love: emoji instead of grey circles */
+.made { position: absolute; left: calc(86 * var(--u)); top: calc(828 * var(--u)); width: calc(372 * var(--u)); height: calc(193 * var(--u)); overflow: hidden; }
+.made span { position: absolute; top: calc(74 * var(--u)); width: calc(88 * var(--u)); height: calc(88 * var(--u)); border-radius: 50%;
+  display: grid; place-items: center; font-size: calc(46 * var(--u)); line-height: 1; background: var(--c, #989898); }
+.made span:nth-child(1) { left: calc(13 * var(--u)); }
+.made span:nth-child(2) { left: calc(121 * var(--u)); }
+.made span:nth-child(3) { left: calc(229 * var(--u)); }
+.made span:nth-child(4) { left: calc(337 * var(--u)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .apply, .menu { animation: none; }
+  .q__a, .q__a p, .q__btn i { transition: none; }
+}
