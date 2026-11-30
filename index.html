@@ -4,347 +4,41 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>nwHacks 2021 | Western Canada's Largest Hackathon</title>
-  <meta name="description" content="nwHacks is Western Canada's largest hackathon. 24 hours of building, learning and meeting people from across the Pacific Northwest and beyond. January 9 to 10, 2021." />
-  <meta name="theme-color" content="#1b1638" />
-  <meta property="og:title" content="nwHacks 2021" />
-  <meta property="og:description" content="Western Canada's largest hackathon is going online. January 9 to 10." />
-  <meta property="og:image" content="assets/img/logo.png" />
-  <link rel="icon" href="assets/img/logo.png" />
-  <link rel="preload" href="assets/fonts/HKGrotesk-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="assets/fonts/HKGrotesk-Bold.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="assets/img/hero.webp" as="image" />
-  <link rel="stylesheet" href="styles.css" />
+  <meta name="description" content="nwHacks is Western Canada's largest hackathon. January 9 to 10, 2021." />
+  <style>
+    html, body { margin: 0; background: #ffffff; }
+    .page { position: relative; width: 100%; }
+    .page img { display: block; width: 100%; height: auto; }
+    .hit { position: absolute; display: block; }
+    .hit:focus-visible { outline: 2px solid #a9fff1; outline-offset: 2px; }
+    .anchor { position: absolute; left: 0; width: 1px; height: 1px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  </style>
 </head>
-<body class="is-loading">
-
-  <!-- Animation #1: loading screen, breathing logo -->
-  <div class="loader" aria-hidden="true">
-    <div class="loader__logo">
-      <img class="loader__base" src="assets/img/logo.png" alt="" width="300" height="114" />
-      <img class="loader__glow" src="assets/img/logo.png" alt="" width="300" height="114" />
-    </div>
-    <div class="loader__bar"><span></span></div>
-  </div>
-
-  <a class="skip" href="#about">Skip to content</a>
-
-  <header class="nav" data-nav>
-    <a class="nav__brand" href="#top" aria-label="nwHacks home">
-      <img src="assets/img/logo.png" alt="nwHacks" width="132" height="50" />
-    </a>
-    <nav class="nav__links" aria-label="Primary">
-      <a href="#about">About</a>
-      <a href="#faq">FAQ</a>
-      <a href="#sponsors">Sponsors</a>
-      <a href="#mentors">Mentors</a>
-      <a href="https://www.nwhacks.io" target="_blank" rel="noopener">2020</a>
-      <a class="nav__cta" href="#apply" data-apply>Apply</a>
-    </nav>
-    <button class="nav__burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer" data-burger>
-      <span></span><span></span><span></span>
-    </button>
-  </header>
-
-  <div class="drawer" id="drawer" data-drawer hidden>
-    <a href="#about">About</a>
-    <a href="#faq">FAQ</a>
-    <a href="#sponsors">Sponsors</a>
-    <a href="#mentors">Mentors</a>
-    <a href="https://www.nwhacks.io" target="_blank" rel="noopener">2020</a>
-    <a class="drawer__cta" href="#apply" data-apply>Apply now</a>
-  </div>
-
-  <main>
-    <!-- HEADER / HERO -->
-    <section class="hero" id="top" aria-label="nwHacks 2021">
-      <div class="hero__ambient" aria-hidden="true"></div>
-      <div class="hero__stage" data-parallax-root>
-        <div class="hero__art" data-depth="0.18">
-          <img src="assets/img/hero.webp" width="1870" height="2400" alt="An illustrated Vancouver at dusk: a hacker in a VR visor and a robot run toward Vancouver City Hall, beneath the glowing nwHacks logo and an Apply Now sign." fetchpriority="high" />
-
-          <!-- live layers sitting on top of the illustration -->
-          <div class="fx fx--logo-glow" aria-hidden="true"></div>
-          <div class="fx fx--holo" aria-hidden="true"><i></i></div>
-          <div class="fx fx--date" aria-hidden="true"></div>
-          <div class="fx fx--lamp fx--lamp-l" aria-hidden="true"></div>
-          <div class="fx fx--lamp fx--lamp-r" aria-hidden="true"></div>
-          <div class="fx fx--sun" aria-hidden="true"></div>
-
-          <a class="hit hit--apply" href="#apply" data-apply aria-label="Apply now. Applications close January 2, 2021"></a>
-          <a class="hit hit--mlh" href="https://mlh.io/seasons/2021/events" target="_blank" rel="noopener" aria-label="Major League Hacking 2021 season"></a>
-        </div>
-        <div class="hero__clouds" aria-hidden="true">
-          <span class="cloud c1" data-depth="0.45"></span>
-          <span class="cloud c2" data-depth="0.35"></span>
-          <span class="cloud c3" data-depth="0.55"></span>
-          <span class="cloud c4" data-depth="0.4"></span>
-        </div>
-      </div>
-
-      <div class="hero__countdown" data-reveal>
-        <span class="dot"></span>
-        <span>Applications close in <strong data-countdown>10 days</strong></span>
-        <span class="sep">|</span>
-        <span>Apply by Jan 2, 2021</span>
-      </div>
-
-      <!-- [OVERLAY] Fog transition -->
-      <div class="fog" aria-hidden="true">
-        <span class="fog__a"></span><span class="fog__b"></span><span class="fog__c"></span>
-      </div>
-      <h1 class="sr-only">nwHacks 2021, Western Canada's largest hackathon. January 9 to 10, online.</h1>
-    </section>
-
-    <!-- ABOUT -->
-    <section class="about" id="about" aria-labelledby="about-title">
-      <div class="about__art">
-        <img src="assets/img/about.webp" width="1956" height="2400" alt="A student rides an escalator in a glass station, reading his phone beneath a large display." loading="lazy" />
-        <div class="about__beam about__beam--l" aria-hidden="true"></div>
-        <div class="about__beam about__beam--r" aria-hidden="true"></div>
-        <div class="about__tag" aria-hidden="true">About</div>
-        <div class="screen" data-reveal>
-          <div class="screen__scan" aria-hidden="true"></div>
-          <h2 id="about-title" class="screen__title">About</h2>
-          <p class="screen__p" data-type>Last year we connected over 800 of the brightest developers, engineers, and designers in the Pacific Northwest to collaborate and create amazing projects. This year we want to take it to the next level and connect even more hackers across the globe from the comfort of your home. <strong>nwHacks is going online!</strong></p>
-          <p class="screen__p" data-type>Whether you're a seasoned hacker or a tech newbie, nwHacks welcomes you; just bring an open mind and an insatiable desire to learn, and we'll take care of the rest. Create a product, learn new skills, and have fun with friends, old and new, all in 24 hours.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- COVID + STATS : the station platform -->
-    <section class="station" id="online" aria-labelledby="online-title">
-      <h2 id="online-title" class="sr-only">nwHacks goes online</h2>
-      <div class="station__wall">
-        <div class="tube" aria-hidden="true"><span></span></div>
-
-        <!-- Animation #2: scrolling ad panel, ~3s per flip, pauses on hover, clickable -->
-        <div class="adpanel" data-adpanel aria-roledescription="carousel" aria-label="Event announcements">
-          <div class="adpanel__frame">
-            <a class="ad is-active" href="#faq"><small>Workshop</small><b>Intro to React</b><span>Sat 11:00 PST | Stage A</span></a>
-            <a class="ad" href="#sponsors"><small>Sponsor challenge</small><b>Build with AI</b><span>$2,000 in prizes</span></a>
-            <a class="ad" href="#mentors"><small>Mentors</small><b>Stuck? Ask us.</b><span>#help is open 24/7</span></a>
-            <a class="ad" href="#faq"><small>Midnight</small><b>Ramen run</b><span>Delivery codes at 00:00</span></a>
-            <div class="adpanel__dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          </div>
-          <div class="adpanel__arm" aria-hidden="true"></div>
-        </div>
-
-        <div class="panels">
-          <article class="panel" data-reveal>
-            <p>Discord will be our main communication platform.</p>
-            <p>With our nwPlus Bot, activities like team formation, mentor help, sponsor booths, and workshop support will be easier than ever.</p>
-            <p>Stay tuned for a video explanation.</p>
-          </article>
-          <article class="panel" data-reveal>
-            <p>Even though everyone is staying home...</p>
-            <p>We want you to be engaged, as if you were here with us in person!</p>
-            <p>Tune in to a 24hr livestream of amazing keynotes, fun games, new tech, and much more!</p>
-          </article>
-          <article class="panel panel--log" data-reveal aria-live="polite">
-            <p class="panel__log" data-log>If you have any thoughts on the matter or wish to express your opinion please don't hesitate to send us an email to <a href="mailto:logistics@nwplus.io">logistics@nwplus.io</a></p>
-            <span class="panel__cursor" aria-hidden="true"></span>
-          </article>
-        </div>
-
-        <div class="vending vending--l" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div>
-        <div class="vending vending--r" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div>
-
-        <div class="benches" aria-hidden="true">
-          <div class="bench"></div>
-          <button class="bot" type="button" data-bot aria-label="Say hi to the nwPlus bot">
-            <span class="bot__bubble" data-bot-bubble>beep boop! need a team?</span>
-            <svg viewBox="0 0 120 140" width="120" height="140" aria-hidden="true">
-              <line x1="60" y1="30" x2="60" y2="14" stroke="#cfd6e6" stroke-width="3"/>
-              <circle class="bot__bulb" cx="60" cy="10" r="7" fill="#a9fff1"/>
-              <path d="M22 78c0-28 17-46 38-46s38 18 38 46v22c0 18-17 30-38 30S22 118 22 100z" fill="#eef1f8"/>
-              <path d="M22 96c10 8 66 8 76 0v6c0 16-17 28-38 28S22 118 22 102z" fill="#d5dbe8"/>
-              <rect x="31" y="52" width="58" height="38" rx="19" fill="#1b1638"/>
-              <g class="bot__eyes"><rect x="46" y="62" width="7" height="16" rx="3.5" fill="#a9fff1"/><rect x="67" y="62" width="7" height="16" rx="3.5" fill="#a9fff1"/></g>
-              <path d="M30 98l60-10 6 14-60 10z" fill="#3b2f82"/>
-              <rect x="82" y="98" width="22" height="20" rx="4" fill="#3b2f82"/>
-            </svg>
-          </button>
-          <div class="bench"></div>
-        </div>
-      </div>
-
-      <div class="platform" aria-hidden="true">
-        <div class="glass"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="track"></div>
-      </div>
-
-      <!-- Animation #3: scrolling stats panel, auto, left to right -->
-      <div class="sign" role="marquee" aria-label="800+ hackers, 200+ projects, 20+ countries, 24 hours, 1 community">
-        <div class="sign__rods" aria-hidden="true"><i></i><i></i></div>
-        <div class="sign__board">
-          <div class="sign__track" data-ticker>
-            <span>800+ hackers</span><span>200+ projects</span><span>20+ countries</span><span>24 hours</span><span>60+ mentors</span><span>1 community</span>
-          </div>
-        </div>
-      </div>
-      <div class="pillars" aria-hidden="true"><i></i><i></i></div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="faq" id="faq" aria-labelledby="faq-title">
-      <div class="window" data-reveal>
-        <div class="window__bar" aria-hidden="true">
-          <span class="lights"><i></i><i></i><i></i></span>
-          <span class="window__path">~/nwhacks/faq.md</span>
-        </div>
-        <h2 id="faq-title" class="faq__title">FAQ</h2>
-        <div class="faq__scroll" tabindex="0" aria-label="Frequently asked questions">
-          <div class="faq__grid">
-            <div class="faq__col">
-              <details class="q" open>
-                <summary>What is a Hackathon?</summary>
-                <p>A 24-hour sprint where students team up to design, build, and demo a project from scratch. Part coding marathon, part workshop series, part party, with mentors, prizes, and plenty of snacks along the way.</p>
-              </details>
-              <details class="q">
-                <summary>Is there a theme for nwHacks?</summary>
-                <p>No required theme. Build whatever excites you. Sponsor challenges and prize categories are announced at opening ceremonies if you'd like a prompt to aim at.</p>
-              </details>
-              <details class="q">
-                <summary>Can I work on previous projects?</summary>
-                <p>All projects must be started at the event. Brainstorm and set up your tools ahead of time, but code, designs, and assets should be created during the 24 hours.</p>
-              </details>
-              <details class="q">
-                <summary>How much does it cost?</summary>
-                <p>Nothing. nwHacks is completely free for every admitted hacker, thanks to our sponsors.</p>
-              </details>
-              <details class="q">
-                <summary>How can I officially sign up as a hacker? mentor? volunteer?</summary>
-                <p>Hackers apply through our application portal before the deadline. Mentors and volunteers have separate applications, linked below and shared on our socials. Registering on Devpost alone does not admit you to the event.</p>
-              </details>
-              <details class="q">
-                <summary>What if I don't have any experience?</summary>
-                <p>You're exactly who we want. Expect beginner workshops, mentors on call all night, and a beginner-friendly prize track. Plenty of hackers ship their first project at nwHacks.</p>
-              </details>
-            </div>
-            <div class="faq__col">
-              <details class="q">
-                <summary>How big can my team be?</summary>
-                <p>Teams can have up to 4 people. Solo is allowed, but building with others is half the fun.</p>
-              </details>
-              <details class="q">
-                <summary>When is the application deadline?</summary>
-                <p>Applications close January 2, 2021 at 11:59 PM PST. Decisions roll out shortly after, so keep an eye on your inbox.</p>
-              </details>
-              <details class="q">
-                <summary>What happens if I don't have a team?</summary>
-                <p>No problem. Our nwPlus Bot runs team formation on Discord, and we host a team mixer before hacking starts so you can find people whose skills complement yours.</p>
-              </details>
-              <details class="q">
-                <summary>What do I need to attend?</summary>
-                <p>A laptop and charger, a reliable internet connection, a Discord account, and curiosity. We'll handle the rest.</p>
-              </details>
-              <details class="q">
-                <summary>I'm a designer/grad/rad human! Can I attend?</summary>
-                <p>Yes. If you're a current post-secondary student or graduated within the past year, you're welcome from any discipline. Designers, PMs, and storytellers make teams better.</p>
-              </details>
-            </div>
-          </div>
-        </div>
-        <div class="window__foot" aria-hidden="true"><span>11 questions</span><span>scroll for more</span></div>
-      </div>
-    </section>
-
-    <!-- SPONSORS -->
-    <section class="sponsors" id="sponsors" aria-labelledby="sponsors-title">
-      <h2 id="sponsors-title" class="section-title" data-reveal>Sponsors</h2>
-      <p class="sponsors__lede" data-reveal>nwHacks is made possible by companies who believe in student builders. Laid out by tier.</p>
-
-      <div class="tier tier--xl" data-reveal>
-        <span class="tier__label">Platinum</span>
-        <div class="logos">
-          <a class="logo-card" href="#sponsors"><span class="wm wm--lumen"><i></i>lumen<b>labs</b></span></a>
-          <a class="logo-card" href="#sponsors"><span class="wm wm--north"><i></i>NORTHWIND</span></a>
-        </div>
-      </div>
-      <div class="tier tier--lg" data-reveal>
-        <span class="tier__label">Gold</span>
-        <div class="logos">
-          <a class="logo-card" href="#sponsors"><span class="wm wm--cedar">Cedar&amp;Co</span></a>
-          <a class="logo-card" href="#sponsors"><span class="wm wm--pixel"><i></i>pixelforge</span></a>
-          <a class="logo-card" href="#sponsors"><span class="wm wm--harbour">HARBOURLINE</span></a>
-        </div>
-      </div>
-      <div class="tier tier--md" data-reveal>
-        <span class="tier__label">Silver</span>
-        <div class="logos">
-          <a class="logo-card" href="#sponsors"><span class="wm wm--orca"><i></i>orca.data</span></a>
-          <a class="logo-card" href="#sponsors"><span class="wm wm--fern">fernwave</span></a>
-          <a class="logo-card" href="#sponsors"><span class="wm wm--granville">GRANVILLE<br/>ROBOTICS</span></a>
-          <a class="logo-card" href="#sponsors"><span class="wm wm--tidal">tidal/api</span></a>
-        </div>
-      </div>
-      <div class="tier tier--sm" data-reveal>
-        <span class="tier__label">Community</span>
-        <div class="logos">
-          <a class="logo-card" href="#sponsors"><span class="wm">Kits Coffee</span></a>
-          <a class="logo-card" href="#sponsors"><span class="wm">Stanley Cycles</span></a>
-          <a class="logo-card" href="#sponsors"><span class="wm">Gastown Print</span></a>
-          <a class="logo-card" href="#sponsors"><span class="wm">Burrard Labs</span></a>
-          <a class="logo-card" href="#sponsors"><span class="wm">Mesa Studio</span></a>
-          <a class="logo-card" href="#sponsors"><span class="wm">SeaBus Snacks</span></a>
-        </div>
-      </div>
-
-      <div class="sponsor-cta" data-reveal>
-        <p>Want your team in front of 800+ student builders?</p>
-        <a class="btn btn--ghost" href="mailto:sponsorship@nwplus.io">Become a Sponsor</a>
-      </div>
-    </section>
+<body>
+  <main class="page">
+    <h1 class="sr-only">nwHacks 2021, Western Canada's largest hackathon. January 9 to 10.</h1>
+    <img src="assets/site.svg" width="1440" height="10849" alt="nwHacks 2021 website: header illustration of Vancouver with the nwHacks logo and Apply Now sign, About section, online event information, FAQ, Sponsors and footer." />
+      <span class="anchor" id="top" style="top:0.0000%"></span>
+      <span class="anchor" id="about" style="top:17.0430%"></span>
+      <span class="anchor" id="faq" style="top:45.7646%"></span>
+      <span class="anchor" id="sponsors" style="top:64.1902%"></span>
+      <span class="anchor" id="mentors" style="top:86.5886%"></span>
+      <a class="hit" href="#about" aria-label="About" style="left:53.6111%;top:0.2950%;width:5.2778%;height:0.3871%"></a>
+      <a class="hit" href="#faq" aria-label="FAQ" style="left:61.1806%;top:0.2950%;width:4.1667%;height:0.3871%"></a>
+      <a class="hit" href="#sponsors" aria-label="Sponsors" style="left:67.5000%;top:0.2950%;width:7.7778%;height:0.3871%"></a>
+      <a class="hit" href="#mentors" aria-label="Mentors" style="left:77.5000%;top:0.2950%;width:6.9444%;height:0.3871%"></a>
+      <a class="hit" href="https://www.nwhacks.io" aria-label="nwHacks 2020" target="_blank" rel="noopener" style="left:86.6667%;top:0.2950%;width:4.5833%;height:0.3871%"></a>
+      <a class="hit" href="#top" aria-label="nwHacks home" style="left:94.0972%;top:0.1843%;width:3.8889%;height:0.6637%"></a>
+      <a class="hit" href="https://www.nwhacks.io" aria-label="Apply now" target="_blank" rel="noopener" style="left:39.5833%;top:4.0557%;width:20.2778%;height:0.7558%"></a>
+      <a class="hit" href="mailto:logistics@nwplus.io" aria-label="Email logistics@nwplus.io" style="left:66.9444%;top:35.3212%;width:17.6389%;height:0.3134%"></a>
+      <a class="hit" href="https://www.facebook.com/nwplusubc" aria-label="nwPlus on Facebook" target="_blank" rel="noopener" style="left:40.1389%;top:97.8708%;width:3.1944%;height:0.4240%"></a>
+      <a class="hit" href="https://www.instagram.com/nwplusubc" aria-label="nwPlus on Instagram" target="_blank" rel="noopener" style="left:45.4861%;top:97.8708%;width:3.0556%;height:0.4240%"></a>
+      <a class="hit" href="https://medium.com/nwplusubc" aria-label="nwPlus on Medium" target="_blank" rel="noopener" style="left:50.8333%;top:97.8708%;width:3.6111%;height:0.4240%"></a>
+      <a class="hit" href="https://twitter.com/nwplusubc" aria-label="nwPlus on Twitter" target="_blank" rel="noopener" style="left:56.7361%;top:97.8708%;width:3.1944%;height:0.4240%"></a>
+      <a class="hit" href="mailto:info@nwplus.io" aria-label="E-mail Us" style="left:33.1944%;top:98.4976%;width:6.3889%;height:0.2950%"></a>
+      <a class="hit" href="https://mlh.io/code-of-conduct" aria-label="Code of Conduct" target="_blank" rel="noopener" style="left:41.3889%;top:98.4976%;width:10.5556%;height:0.2950%"></a>
+      <a class="hit" href="mailto:sponsorship@nwplus.io" aria-label="Become a Sponsor" style="left:54.4444%;top:98.4976%;width:11.3194%;height:0.2950%"></a>
   </main>
-
-  <!-- FOOTER -->
-  <footer class="footer" id="mentors">
-    <div class="footer__skyline" aria-hidden="true"></div>
-    <div class="footer__inner">
-      <p class="footer__blurb" data-reveal>Based at the University of British Columbia, nwPlus is the organization behind your favourite student hackathons in Vancouver, Canada. Learn something new at UBC Local Hack Day, make new friends across the Pacific Northwest and around the globe at nwHacks, and join an empowering community of women* in tech at cmd-f.</p>
-      <div class="footer__ctas" data-reveal>
-        <a class="btn btn--neon" href="mailto:mentors@nwplus.io">Apply to Mentor</a>
-        <a class="btn btn--ghost" href="mailto:sponsorship@nwplus.io">Become a Sponsor</a>
-      </div>
-
-      <form class="subscribe" data-subscribe data-reveal>
-        <label for="email" class="sr-only">Email address</label>
-        <input id="email" type="email" placeholder="Enter email here...." required autocomplete="email" />
-        <button type="submit">Subscribe</button>
-        <span class="subscribe__msg" role="status" data-subscribe-msg></span>
-      </form>
-
-      <div class="footer__social" data-reveal>
-        <a href="https://www.facebook.com/nwplusubc" target="_blank" rel="noopener" aria-label="Facebook">f</a>
-        <a href="https://www.instagram.com/nwplusubc" target="_blank" rel="noopener" aria-label="Instagram">ig</a>
-        <a href="https://twitter.com/nwplusubc" target="_blank" rel="noopener" aria-label="Twitter">tw</a>
-        <a href="https://medium.com/nwplusubc" target="_blank" rel="noopener" aria-label="Medium">M</a>
-      </div>
-
-      <p class="footer__made">Made with <span class="heart" aria-label="love">💖</span> by the nwPlus team</p>
-
-      <nav class="footer__links" aria-label="Footer">
-        <a href="mailto:info@nwplus.io">E-mail Us</a>
-        <a href="https://mlh.io/code-of-conduct" target="_blank" rel="noopener">Code of Conduct</a>
-        <a href="mailto:sponsorship@nwplus.io">Become a Sponsor</a>
-      </nav>
-      <p class="footer__copy">Organized and held by nwPlus<br/>Copyright © nwHacks 2021</p>
-    </div>
-  </footer>
-
-  <!-- apply modal -->
-  <dialog class="modal" data-modal aria-labelledby="modal-title">
-    <form method="dialog" class="modal__card">
-      <img src="assets/img/logo.png" alt="" width="200" height="76" />
-      <h3 id="modal-title">Applications are open</h3>
-      <p>Apply by <strong>January 2, 2021</strong>. Hacking runs January 9 to 10, fully online.</p>
-      <div class="modal__actions">
-        <a class="btn btn--neon" href="https://www.nwhacks.io" target="_blank" rel="noopener">Start application</a>
-        <button class="btn btn--ghost" value="close">Maybe later</button>
-      </div>
-    </form>
-  </dialog>
-
-  <script src="main.js" defer></script>
 </body>
 </html>
